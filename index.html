@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kora Coffee Roasters — Specialty Coffee & Craft Roastery</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            oat: '#FBF8F4',
+            cream: '#F4EFE8',
+            espresso: '#231815',
+            roast: '#3B2822',
+            caramel: '#C27D48',
+            copper: '#A86434',
+            sage: '#7A8B7A',
+            stone: '#E5DDD3'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-oat: #FBF8F4;
+      --text-espresso: #231815;
+      --accent-caramel: #C27D48;
+      --muted-stone: #E5DDD3;
+    }
+
+    body {
+      background-color: var(--bg-oat);
+      color: var(--text-espresso);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism Surface */
+    .glass-card {
+      background: rgba(251, 248, 244, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(35, 24, 21, 0.08);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* Marquee Banner */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* 3D Tilt Card Effect */
+    .tilt-card {
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+    }
+    .tilt-card:hover {
+      box-shadow: 0 22px 45px -16px rgba(35, 24, 21, 0.18);
+    }
+    .tilt-inner {
+      transform: translateZ(20px);
+    }
+
+    /* Ambient Floating Accent */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(6deg); }
+    }
+    .float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Gentle Ken Burns Zoom & Float for Hero Editorial Photography */
+    @keyframes kenBurnsSlow {
+      0%, 100% { transform: scale(1.0); }
+      50% { transform: scale(1.06); }
+    }
+    .ken-burns {
+      animation: kenBurnsSlow 18s ease-in-out infinite;
+    }
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-gentle {
+      animation: floatGentle 5.5s ease-in-out infinite;
+    }
+
+    /* Cart Drawer Transition */
+    #cart-drawer {
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #cart-backdrop {
+      transition: opacity 0.3s ease;
+    }
+
+    /* Toast Notification */
+    #toast {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+    }
+
+    /* Active Category Tab */
+    .filter-tab {
+      position: relative;
+      transition: all 0.25s ease;
+    }
+    .filter-tab.active {
+      background-color: #231815;
+      color: #FBF8F4;
+      border-color: #231815;
+    }
+
+    /* Hide scrollbar cleanly */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-caramel/25 selection:text-espresso">
+
+  <!-- Sticky Navigation Bar -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-oat/80 backdrop-blur-md border-b border-espresso/5">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+        <span class="w-9 h-9 rounded-full bg-espresso text-oat flex items-center justify-center shadow-sm group-hover:bg-caramel transition-colors">
+          <!-- Minimal Coffee Bean SVG Icon -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="12" rx="8" ry="10" transform="rotate(28 12 12)" />
+            <path d="M8.5 5.5c2 3.5 1.5 6.5 3.5 10s3 2 4.5 3" />
+          </svg>
+        </span>
+        <div>
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-espresso block leading-none">Kora</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-espresso/60 font-medium block mt-0.5">Coffee Roasters</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-espresso/80">
+        <a href="#story" class="hover:text-caramel transition-colors">Story</a>
+        <a href="#menu" class="hover:text-caramel transition-colors">Menu</a>
+        <a href="#experience" class="hover:text-caramel transition-colors">Experience</a>
+        <a href="#visit" class="hover:text-caramel transition-colors">Visit</a>
+      </nav>
+
+      <!-- Actions: Reserve & Shopping Bag -->
+      <div class="flex items-center gap-3">
+        <a href="#visit" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider border border-espresso/20 text-espresso hover:border-espresso hover:bg-espresso hover:text-oat transition-all">
+          Book a Table
+        </a>
+
+        <button id="open-cart-btn" aria-label="Open Shopping Bag" class="relative p-2.5 rounded-full bg-cream border border-espresso/10 text-espresso hover:bg-espresso hover:text-oat transition-all shadow-sm flex items-center gap-2 px-3.5">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 01-8 0"></path>
+          </svg>
+          <span class="text-xs font-semibold hidden sm:inline">Bag</span>
+          <span id="cart-badge" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-caramel text-oat text-[10px] font-bold flex items-center justify-center shadow-sm transition-transform">0</span>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-full bg-cream border border-espresso/10 text-espresso">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobile-menu" class="hidden md:hidden bg-oat border-t border-espresso/10 px-6 py-5 space-y-3 shadow-lg">
+      <a href="#story" class="mobile-link block py-2 text-base font-medium text-espresso/90 hover:text-caramel">Our Story</a>
+      <a href="#menu" class="mobile-link block py-2 text-base font-medium text-espresso/90 hover:text-caramel">Artisan Menu</a>
+      <a href="#experience" class="mobile-link block py-2 text-base font-medium text-espresso/90 hover:text-caramel">Brewing Experience</a>
+      <a href="#visit" class="mobile-link block py-2 text-base font-medium text-espresso/90 hover:text-caramel">Visit & Reserve</a>
+    </div>
+  </header>
+
+  <!-- Hero Section with Interactive 3D Three.js Coffee Cup -->
+  <section id="hero" class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+    <!-- Subtle Warm Background Radial Glow -->
+    <div class="pointer-events-none absolute top-10 right-0 w-[520px] h-[520px] rounded-full bg-caramel/10 blur-[110px]"></div>
+    <div class="pointer-events-none absolute bottom-0 left-0 w-[380px] h-[380px] rounded-full bg-sage/10 blur-[90px]"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-center">
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-6 space-y-7 z-10 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cream border border-espresso/10 text-xs font-semibold uppercase tracking-[0.18em] text-caramel">
+          <span class="w-1.5 h-1.5 rounded-full bg-caramel animate-pulse"></span>
+          Small-Batch Roastery • Est. 2019
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-[4.25rem] font-semibold leading-[1.08] tracking-tight text-espresso">
+          Slow-roasted clarity in <span class="italic font-normal text-caramel">every</span> pour.
+        </h1>
+
+        <p class="text-base sm:text-lg text-espresso/70 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+          Single-origin micro-lots roasted weekly in small batches, paired with velvety espresso craft and quiet mornings built for conversation.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+          <a href="#menu" class="px-7 py-3.5 rounded-full bg-espresso text-oat text-sm font-semibold tracking-wide hover:bg-caramel transition-all shadow-lg shadow-espresso/15 hover:-translate-y-0.5">
+            Explore Menu
+          </a>
+          <a href="#visit" class="px-7 py-3.5 rounded-full bg-cream border border-espresso/15 text-espresso text-sm font-semibold tracking-wide hover:border-caramel hover:text-caramel transition-all">
+            Reserve a Table
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Editorial Coffee Photography Showcase -->
+      <div class="lg:col-span-6 relative flex items-center justify-center lg:justify-end pt-4 lg:pt-0">
+        <div class="relative w-full max-w-[490px] mx-auto lg:mx-0 lg:ml-auto">
+          <!-- Warm Ambient Halo Behind Arch -->
+          <div class="pointer-events-none absolute -inset-4 rounded-t-full rounded-b-[2.5rem] bg-gradient-to-tr from-caramel/15 via-cream/40 to-sage/15 blur-2xl"></div>
+
+          <!-- Primary Rounded-Arch Latte Art Photograph -->
+          <div class="relative rounded-t-full rounded-b-[2.25rem] overflow-hidden border border-espresso/10 shadow-[0_30px_70px_-20px_rgba(35,24,21,0.22)] bg-cream aspect-[4/5]">
+            <img
+              src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1000&q=85"
+              alt="Freshly poured specialty latte art in a ceramic cup"
+              onerror="this.src='https://placehold.co/800x1000/F4EFE8/231815?text=Artisan+Latte+Art'"
+              class="w-full h-full object-cover ken-burns hover:scale-110 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-espresso/25 via-transparent to-transparent pointer-events-none"></div>
+          </div>
+
+          <!-- Overlapping Secondary Espresso Pour / Beans Card -->
+          <div class="hidden sm:block absolute -bottom-6 -left-10 w-40 h-48 rounded-[1.5rem] overflow-hidden border-4 border-oat shadow-2xl shadow-espresso/20 float-gentle bg-cream z-20">
+            <img
+              src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=500&q=80"
+              alt="Small-batch roasted specialty coffee beans"
+              onerror="this.src='https://placehold.co/400x480/3B2822/FBF8F4?text=Fresh+Roast'"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+            />
+          </div>
+
+          <!-- Floating Glassmorphism Accent Card: Rating -->
+          <div class="glass-card absolute top-10 -right-2 sm:-right-8 px-4 py-3 rounded-2xl shadow-lg shadow-espresso/10 flex items-center gap-3 z-20 float-slow">
+            <div class="w-9 h-9 rounded-full bg-caramel/15 text-caramel flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <div class="text-left">
+              <p class="text-xs font-bold text-espresso leading-tight">4.9 ★ Rating</p>
+              <p class="text-[11px] text-espresso/60">1,200+ Happy Guests</p>
+            </div>
+          </div>
+
+          <!-- Floating Glassmorphism Accent Card: Freshly Roasted Daily -->
+          <div class="glass-card absolute bottom-6 right-2 sm:-right-6 px-4 py-3 rounded-2xl shadow-lg shadow-espresso/10 flex items-center gap-3 z-20">
+            <span class="w-2.5 h-2.5 rounded-full bg-sage animate-pulse shrink-0"></span>
+            <div class="text-left">
+              <p class="text-xs font-semibold text-espresso leading-tight">Freshly Roasted Daily</p>
+              <p class="text-[11px] text-espresso/60">Small-Batch Single Origin</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smooth Marquee Banner -->
+  <div class="border-y border-espresso/10 bg-cream/70 py-4 overflow-hidden select-none">
+    <div class="marquee-track flex items-center gap-10 text-xs sm:text-sm font-semibold uppercase tracking-[0.22em] text-espresso/75">
+      <span>Single Origin Espresso</span><span class="text-caramel">✦</span>
+      <span>Small-Batch Micro Lots</span><span class="text-caramel">✦</span>
+      <span>Precision Pour-Over Bar</span><span class="text-caramel">✦</span>
+      <span>Direct Trade Sourcing</span><span class="text-caramel">✦</span>
+      <span>Artisan House Pastries</span><span class="text-caramel">✦</span>
+      <span>Single Origin Espresso</span><span class="text-caramel">✦</span>
+      <span>Small-Batch Micro Lots</span><span class="text-caramel">✦</span>
+      <span>Precision Pour-Over Bar</span><span class="text-caramel">✦</span>
+      <span>Direct Trade Sourcing</span><span class="text-caramel">✦</span>
+      <span>Artisan House Pastries</span><span class="text-caramel">✦</span>
+    </div>
+  </div>
+
+  <!-- Our Story / Craft Section -->
+  <section id="story" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <!-- Image Composition -->
+      <div class="lg:col-span-6 relative reveal">
+        <div class="relative rounded-[2rem] overflow-hidden shadow-2xl shadow-espresso/10 aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/5] bg-cream">
+          <img
+            src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80"
+            alt="Barista pouring latte art at Kora Coffee Roasters"
+            onerror="this.src='https://placehold.co/900x1000/F4EFE8/231815?text=Kora+Coffee+Craft'"
+            class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+          />
+        </div>
+        <!-- Floating Secondary Card -->
+        <div class="glass-card hidden sm:block absolute -bottom-6 -right-6 p-5 rounded-2xl max-w-[230px] shadow-xl float-slow">
+          <p class="font-serif italic text-espresso text-base leading-snug">“Roasted in 12kg batches to preserve delicate floral and cocoa notes.”</p>
+          <p class="text-[11px] uppercase tracking-widest text-caramel font-semibold mt-2">— Head Roaster</p>
+        </div>
+      </div>
+
+      <!-- Story Copy & Animated Counters -->
+      <div class="lg:col-span-6 space-y-6 reveal reveal-delay-1">
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-caramel">Our Philosophy</p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso leading-tight">
+          Rooted in origin, refined by patience.
+        </h2>
+        <p class="text-espresso/75 leading-relaxed text-base sm:text-lg font-light">
+          At Kora Coffee Roasters, every cup begins long before it reaches our bar. We partner directly with high-elevation family farms across Chikmagalur, Ethiopia, and Colombia—selecting seasonal harvests with natural sweetness and crisp acidity.
+        </p>
+        <p class="text-espresso/70 leading-relaxed text-sm sm:text-base font-light">
+          Our roast profiles are intentionally light to medium, letting terroir shine through without bitterness—whether pulled as a syrupy double espresso or brewed slowly over a ceramic V60 dripper.
+        </p>
+
+        <!-- Animated Stats Grid -->
+        <div class="grid grid-cols-3 gap-4 pt-6 border-t border-espresso/10">
+          <div>
+            <div class="font-serif text-3xl sm:text-4xl font-semibold text-espresso flex items-baseline">
+              <span class="stat-counter" data-target="100">0</span><span class="text-caramel">%</span>
+            </div>
+            <p class="text-xs sm:text-sm text-espresso/60 mt-1 font-medium">Single Origin</p>
+          </div>
+          <div>
+            <div class="font-serif text-3xl sm:text-4xl font-semibold text-espresso flex items-baseline">
+              <span class="stat-counter" data-target="14">0</span><span class="text-caramel">+</span>
+            </div>
+            <p class="text-xs sm:text-sm text-espresso/60 mt-1 font-medium">Artisan Brews</p>
+          </div>
+          <div>
+            <div class="font-serif text-3xl sm:text-4xl font-semibold text-espresso flex items-baseline">
+              <span class="stat-counter" data-target="4.9" data-decimal="true">0</span><span class="text-caramel text-2xl ml-0.5">★</span>
+            </div>
+            <p class="text-xs sm:text-sm text-espresso/60 mt-1 font-medium">Guest Rating</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Menu Section -->
+  <section id="menu" class="py-20 lg:py-28 bg-cream/60 border-y border-espresso/8">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <!-- Header -->
+      <div class="text-center max-w-2xl mx-auto space-y-4 reveal">
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-caramel">Seasonal Menu</p>
+        <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso">
+          Crafted to order, poured warm.
+        </h2>
+        <p class="text-espresso/70 text-sm sm:text-base font-light">
+          Filter by craft style and add your favorites to the bag for quick pickup or table service.
+        </p>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex items-center justify-start sm:justify-center gap-2.5 overflow-x-auto no-scrollbar py-8 reveal reveal-delay-1" id="menu-filters">
+        <button data-category="All" class="filter-tab active shrink-0 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-espresso/15 bg-oat text-espresso">All</button>
+        <button data-category="Espresso" class="filter-tab shrink-0 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-espresso/15 bg-oat text-espresso hover:border-espresso/40">Espresso</button>
+        <button data-category="Pour-Over" class="filter-tab shrink-0 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-espresso/15 bg-oat text-espresso hover:border-espresso/40">Pour-Over</button>
+        <button data-category="Cold Brew" class="filter-tab shrink-0 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-espresso/15 bg-oat text-espresso hover:border-espresso/40">Cold Brew</button>
+        <button data-category="Pastries" class="filter-tab shrink-0 px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-wider border border-espresso/15 bg-oat text-espresso hover:border-espresso/40">Pastries</button>
+      </div>
+
+      <!-- Menu Cards Grid (Populated via JS with 3D Tilt Hover Effect) -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7 pt-2">
+        <!-- JS injects cards here -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Brewing Experience / 3-Step Craft Strip -->
+  <section id="experience" class="py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4 reveal">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-caramel mb-2">The Kora Ritual</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-espresso">Three steps to the perfect cup.</h2>
+        </div>
+        <p class="text-espresso/65 max-w-sm text-sm font-light">
+          Every stage of our process honors transparency, precision temperature control, and sensory balance.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Step 1 -->
+        <div class="group p-8 rounded-[2rem] bg-cream/70 border border-espresso/8 hover:bg-espresso hover:text-oat transition-all duration-500 reveal">
+          <div class="flex items-center justify-between mb-8">
+            <span class="font-serif text-4xl font-semibold text-caramel">01</span>
+            <span class="w-11 h-11 rounded-full bg-oat/80 group-hover:bg-oat/15 text-espresso group-hover:text-caramel flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold mb-3">Direct Sourcing</h3>
+          <p class="text-sm leading-relaxed text-espresso/70 group-hover:text-oat/75 font-light">
+            We visit partner estates every harvest season, paying above fair-trade premiums for shade-grown micro-lots above 1,400 meters.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="group p-8 rounded-[2rem] bg-cream/70 border border-espresso/8 hover:bg-espresso hover:text-oat transition-all duration-500 reveal reveal-delay-1">
+          <div class="flex items-center justify-between mb-8">
+            <span class="font-serif text-4xl font-semibold text-caramel">02</span>
+            <span class="w-11 h-11 rounded-full bg-oat/80 group-hover:bg-oat/15 text-espresso group-hover:text-caramel flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 00-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 00-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            </span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold mb-3">Small-Batch Roasting</h3>
+          <p class="text-sm leading-relaxed text-espresso/70 group-hover:text-oat/75 font-light">
+            Roasted every Tuesday and Friday on a precision drum roaster, tracked curve-by-curve to highlight caramel sweetness and aromatics.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="group p-8 rounded-[2rem] bg-cream/70 border border-espresso/8 hover:bg-espresso hover:text-oat transition-all duration-500 reveal reveal-delay-2">
+          <div class="flex items-center justify-between mb-8">
+            <span class="font-serif text-4xl font-semibold text-caramel">03</span>
+            <span class="w-11 h-11 rounded-full bg-oat/80 group-hover:bg-oat/15 text-espresso group-hover:text-caramel flex items-center justify-center transition-colors">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            </span>
+          </div>
+          <h3 class="font-serif text-2xl font-semibold mb-3">Mindful Brewing</h3>
+          <p class="text-sm leading-relaxed text-espresso/70 group-hover:text-oat/75 font-light">
+            Mineral-balanced water, weighed doses, and patient pours ensure a clean, lingering finish in every single ceramic cup.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Reservation / Visit Us Section -->
+  <section id="visit" class="py-20 lg:py-28 bg-espresso text-oat relative overflow-hidden">
+    <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-caramel/15 blur-[100px]"></div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative z-10">
+      <!-- Location & Hours -->
+      <div class="lg:col-span-5 space-y-8 reveal">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-caramel mb-3">Visit the Roastery</p>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold leading-tight">
+            Save a seat by the brew bar.
+          </h2>
+          <p class="text-oat/70 mt-4 text-sm sm:text-base font-light leading-relaxed">
+            Whether you’re dropping in for a quiet morning pour-over or an afternoon tasting flight with friends, our warm timber tables are waiting.
+          </p>
+        </div>
+
+        <div class="space-y-5 text-sm border-t border-oat/10 pt-6">
+          <div class="flex items-start gap-4">
+            <span class="w-9 h-9 rounded-full bg-oat/10 text-caramel flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <div>
+              <p class="font-semibold text-oat">Roastery & Cafe</p>
+              <p class="text-oat/65 font-light">42 Heritage Lane, Fort Kochi, Kerala 682001</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <span class="w-9 h-9 rounded-full bg-oat/10 text-caramel flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </span>
+            <div>
+              <p class="font-semibold text-oat">Opening Hours</p>
+              <p class="text-oat/65 font-light">Mon – Fri: 7:30 AM – 8:30 PM<br/>Sat – Sun: 8:00 AM – 9:30 PM</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <span class="w-9 h-9 rounded-full bg-oat/10 text-caramel flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+            </span>
+            <div>
+              <p class="font-semibold text-oat">Contact</p>
+              <p class="text-oat/65 font-light">+91 484 221 9040 • hello@koraroasters.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reservation Form Card -->
+      <div class="lg:col-span-7 reveal reveal-delay-1">
+        <div class="bg-oat text-espresso rounded-[2rem] p-6 sm:p-10 shadow-2xl">
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold mb-2">Reserve a Table</h3>
+          <p class="text-sm text-espresso/60 mb-6">Instant confirmation • No booking fee required.</p>
+
+          <form id="reservation-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="res-name" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Full Name</label>
+                <input id="res-name" type="text" required placeholder="Ananya Nair" class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-caramel focus:ring-2 focus:ring-caramel/20 transition-all" />
+              </div>
+              <div>
+                <label for="res-email" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Email Address</label>
+                <input id="res-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-caramel focus:ring-2 focus:ring-caramel/20 transition-all" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="res-date" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Date</label>
+                <input id="res-date" type="date" required class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-caramel focus:ring-2 focus:ring-caramel/20 transition-all" />
+              </div>
+              <div>
+                <label for="res-time" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Time</label>
+                <select id="res-time" required class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-caramel focus:ring-2 focus:ring-caramel/20 transition-all">
+                  <option value="09:00 AM">09:00 AM</option>
+                  <option value="11:00 AM">11:00 AM</option>
+                  <option value="02:30 PM">02:30 PM</option>
+                  <option value="05:00 PM" selected>05:00 PM</option>
+                  <option value="07:00 PM">07:00 PM</option>
+                </select>
+              </div>
+              <div>
+                <label for="res-guests" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Guests</label>
+                <select id="res-guests" required class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-caramel focus:ring-2 focus:ring-caramel/20 transition-all">
+                  <option value="1">1 Guest</option>
+                  <option value="2" selected>2 Guests</option>
+                  <option value="3">3 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6 Guests</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="res-notes" class="block text-xs font-semibold uppercase tracking-wider text-espresso/70 mb-1.5">Seating Preference (Optional)</label>
+              <input id="res-notes" type="text" placeholder="Window seat, brew bar counter, or courtyard..." class="w-full px-4 py-3 rounded-xl bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-caramel focus:ring-2 focus:ring-caramel/20 transition-all" />
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-full bg-espresso text-oat text-sm font-semibold tracking-wide hover:bg-caramel transition-all shadow-md mt-2">
+              Confirm Reservation
+            </button>
+          </form>
+
+          <!-- Animated Confirmation State -->
+          <div id="reservation-success" class="hidden py-10 text-center space-y-4">
+            <div class="w-16 h-16 rounded-full bg-sage/20 text-sage mx-auto flex items-center justify-center">
+              <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h4 class="font-serif text-2xl font-semibold text-espresso">Your table is reserved!</h4>
+            <p id="reservation-summary" class="text-sm text-espresso/70 max-w-sm mx-auto leading-relaxed"></p>
+            <button id="reset-reservation-btn" class="px-6 py-2.5 rounded-full border border-espresso/20 text-xs font-semibold uppercase tracking-wider hover:bg-cream transition-all">
+              Make Another Booking
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimal Footer -->
+  <footer class="bg-oat border-t border-espresso/10 py-14">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-espresso/10">
+        <div class="md:col-span-5 space-y-4">
+          <a href="#hero" class="font-serif text-2xl font-semibold text-espresso inline-block">Kora Coffee Roasters</a>
+          <p class="text-sm text-espresso/65 max-w-sm font-light leading-relaxed">
+            Small-batch specialty coffee roasted with care for unhurried mornings and curious palates.
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-widest text-espresso/50">Explore</p>
+          <ul class="space-y-2 text-sm text-espresso/75">
+            <li><a href="#story" class="hover:text-caramel transition-colors">Our Story</a></li>
+            <li><a href="#menu" class="hover:text-caramel transition-colors">Seasonal Menu</a></li>
+            <li><a href="#experience" class="hover:text-caramel transition-colors">Brewing Ritual</a></li>
+            <li><a href="#visit" class="hover:text-caramel transition-colors">Reservations</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3">
+          <p class="text-xs font-semibold uppercase tracking-widest text-espresso/50">First Roast Notes</p>
+          <p class="text-sm text-espresso/65 font-light">Subscribe for micro-lot releases & tasting invites.</p>
+          <form id="newsletter-form" class="flex gap-2">
+            <input id="newsletter-email" type="email" required placeholder="Your email address" class="flex-1 px-4 py-2.5 rounded-full bg-cream border border-espresso/15 text-sm focus:outline-none focus:border-caramel" />
+            <button type="submit" class="px-5 py-2.5 rounded-full bg-espresso text-oat text-xs font-semibold uppercase tracking-wider hover:bg-caramel transition-colors">
+              Join
+            </button>
+          </form>
+          <p id="newsletter-msg" class="text-xs text-sage font-medium hidden">Welcome to the Kora club — see you on roast day!</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-espresso/55">
+        <p>© 2026 Kora Coffee Roasters. Crafted with warmth.</p>
+        <div class="flex items-center gap-5">
+          <a href="#" class="hover:text-caramel transition-colors">Instagram</a>
+          <a href="#" class="hover:text-caramel transition-colors">Journal</a>
+          <a href="#" class="hover:text-caramel transition-colors">Direct Trade</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Shopping Cart Drawer -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-espresso/45 backdrop-blur-[2px] z-50 hidden opacity-0"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-oat z-50 shadow-2xl transform translate-x-full flex flex-col">
+    <!-- Drawer Header -->
+    <div class="px-6 py-5 border-b border-espresso/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-xl font-semibold text-espresso">Your Coffee Bag</h3>
+        <p class="text-xs text-espresso/60" id="cart-drawer-subtitle">0 items selected</p>
+      </div>
+      <button id="close-cart-btn" aria-label="Close Cart" class="w-9 h-9 rounded-full bg-cream border border-espresso/10 flex items-center justify-center text-espresso hover:bg-espresso hover:text-oat transition-colors">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <!-- Drawer Items -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Order Success Screen inside Drawer -->
+    <div id="cart-order-success" class="hidden flex-1 flex flex-col items-center justify-center px-8 text-center space-y-4">
+      <div class="w-16 h-16 rounded-full bg-sage/20 text-sage flex items-center justify-center">
+        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h4 class="font-serif text-2xl font-semibold text-espresso">Order Confirmed!</h4>
+      <p class="text-sm text-espresso/70 leading-relaxed">
+        Our baristas are preparing your order fresh. Ready for pickup at the brew bar in <span class="font-semibold text-espresso">~12 minutes</span>.
+      </p>
+      <p id="order-ref-number" class="text-xs font-mono px-3 py-1.5 rounded-full bg-cream border border-espresso/10 text-espresso/70"></p>
+      <button id="continue-shopping-btn" class="mt-2 px-6 py-2.5 rounded-full bg-espresso text-oat text-xs font-semibold uppercase tracking-wider hover:bg-caramel transition-colors">
+        Back to Menu
+      </button>
+    </div>
+
+    <!-- Drawer Footer Totals -->
+    <div id="cart-footer" class="px-6 py-5 border-t border-espresso/10 bg-cream/60 space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-espresso/70">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="flex justify-between text-espresso/70">
+          <span>Service Tax (5%)</span>
+          <span id="cart-tax">$0.00</span>
+        </div>
+        <div class="flex justify-between font-semibold text-base text-espresso pt-2 border-t border-espresso/10">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+      <button id="checkout-btn" class="w-full py-3.5 rounded-full bg-espresso text-oat text-sm font-semibold tracking-wide hover:bg-caramel transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+        Place Order
+      </button>
+    </div>
+  </aside>
+
+  <!-- Subtle Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-24 opacity-0 z-50 bg-espresso text-oat px-5 py-3 rounded-full shadow-xl text-xs font-medium flex items-center gap-2.5 pointer-events-none">
+    <span class="w-2 h-2 rounded-full bg-caramel"></span>
+    <span id="toast-message">Added to bag</span>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    /* ==========================================
+       1. MENU DATA & STATE
+    ========================================== */
+    const MENU_ITEMS = [
+      {
+        id: 'espresso-velvet',
+        name: 'Velvet House Espresso',
+        category: 'Espresso',
+        price: 4.50,
+        notes: 'Dark Cocoa • Toasted Hazelnut',
+        description: 'Double ristretto pulled from our signature Chikmagalur & Brazil blend.',
+        image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'oat-cortado',
+        name: 'Caramel Oat Cortado',
+        category: 'Espresso',
+        price: 5.25,
+        notes: 'Brown Butter • Silky Oat Milk',
+        description: 'Equal parts rich espresso and micro-foamed oat milk with house caramel.',
+        image: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'ethiopia-v60',
+        name: 'Ethiopia Yirgacheffe V60',
+        category: 'Pour-Over',
+        price: 6.00,
+        notes: 'Jasmine • White Peach • Bergamot',
+        description: 'Hand-poured single origin brewed for tea-like clarity and floral finish.',
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'colombia-chemex',
+        name: 'Colombian Pink Bourbon',
+        category: 'Pour-Over',
+        price: 6.50,
+        notes: 'Blood Orange • Raw Honey',
+        description: 'Vibrant washed micro-lot brewed slowly over crisp ceramic filters.',
+        image: 'https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'nitro-cold-brew',
+        name: 'Kyoto Slow Cold Brew',
+        category: 'Cold Brew',
+        price: 5.50,
+        notes: 'Molasses • Sweet Plum',
+        description: '16-hour cold extraction served crystal clear over a hand-cut ice sphere.',
+        image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=700&q=80'
+      },
+      {
+        id: 'cardamom-croissant',
+        name: 'Brown Butter Croissant',
+        category: 'Pastries',
+        price: 4.75,
+        notes: 'Flaky • Cultured Butter • Cardamom',
+        description: 'Baked fresh every morning with a whisper of freshly cracked green cardamom.',
+        image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=700&q=80'
+      }
+    ];
+
+    let activeCategory = 'All';
+    let cart = [];
+
+    /* ==========================================
+       2. RENDER MENU WITH 3D TILT EFFECT
+    ========================================== */
+    const menuGrid = document.getElementById('menu-grid');
+
+    function renderMenu(category) {
+      const filtered = category === 'All'
+        ? MENU_ITEMS
+        : MENU_ITEMS.filter(item => item.category === category);
+
+      menuGrid.innerHTML = filtered.map(item => `
+        <article class="tilt-card group rounded-[1.75rem] bg-oat border border-espresso/8 overflow-hidden flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="relative aspect-[4/3] overflow-hidden bg-cream">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                onerror="this.src='https://placehold.co/700x525/F4EFE8/231815?text=${encodeURIComponent(item.name)}'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-oat/90 backdrop-blur-sm text-espresso border border-espresso/10">
+                ${item.category}
+              </span>
+            </div>
+
+            <div class="p-6 tilt-inner">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-serif text-xl font-semibold text-espresso leading-snug">${item.name}</h3>
+                <span class="font-semibold text-caramel text-base shrink-0">$${item.price.toFixed(2)}</span>
+              </div>
+              <p class="text-[11px] uppercase tracking-wider text-sage font-semibold mt-1.5">${item.notes}</p>
+              <p class="text-sm text-espresso/70 mt-3 leading-relaxed font-light">${item.description}</p>
+            </div>
+          </div>
+
+          <div class="px-6 pb-6 pt-2 tilt-inner">
+            <button
+              onclick="addToCart('${item.id}')"
+              class="w-full py-2.5 rounded-full bg-cream border border-espresso/15 text-espresso text-xs font-semibold uppercase tracking-wider hover:bg-espresso hover:text-oat hover:border-espresso transition-all flex items-center justify-center gap-2"
+            >
+              <span>Add to Bag</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      attachTiltEffect();
+    }
+
+    function attachTiltEffect() {
+      const cards = document.querySelectorAll('.tilt-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          if (window.innerWidth < 768) return;
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          const centerX = rect.width / 2;
+          const centerY = rect.height / 2;
+          const rotateX = ((y - centerY) / centerY) * -6;
+          const rotateY = ((x - centerX) / centerX) * 6;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+        });
+      });
+    }
+
+    // Filter Tabs Listener
+    document.querySelectorAll('.filter-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.category;
+        renderMenu(activeCategory);
+      });
+    });
+
+    /* ==========================================
+       3. SHOPPING CART DRAWER LOGIC
+    ========================================== */
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartBackdrop = document.getElementById('cart-backdrop');
+    const cartItemsContainer = document.getElementById('cart-items-container');
+    const cartBadge = document.getElementById('cart-badge');
+    const cartSubtitle = document.getElementById('cart-drawer-subtitle');
+    const cartSubtotalEl = document.getElementById('cart-subtotal');
+    const cartTaxEl = document.getElementById('cart-tax');
+    const cartTotalEl = document.getElementById('cart-total');
+    const checkoutBtn = document.getElementById('checkout-btn');
+    const cartFooter = document.getElementById('cart-footer');
+    const cartSuccess = document.getElementById('cart-order-success');
+
+    function openCart() {
+      cartBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        cartBackdrop.classList.remove('opacity-0');
+        cartDrawer.classList.remove('translate-x-full');
+      });
+    }
+
+    function closeCart() {
+      cartBackdrop.classList.add('opacity-0');
+      cartDrawer.classList.add('translate-x-full');
+      setTimeout(() => {
+        cartBackdrop.classList.add('hidden');
+      }, 320);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 2200);
+    }
+
+    function addToCart(id) {
+      const item = MENU_ITEMS.find(p => p.id === id);
+      if (!item) return;
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...item, qty: 1 });
+      }
+      updateCartUI();
+      showToast(`Added ${item.name} to bag`);
+      cartBadge.classList.add('scale-125');
+      setTimeout(() => cartBadge.classList.remove('scale-125'), 200);
+    }
+
+    function updateQty(id, delta) {
+      const target = cart.find(c => c.id === id);
+      if (!target) return;
+      target.qty += delta;
+      if (target.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      cartBadge.textContent = totalCount;
+      cartSubtitle.textContent = `${totalCount} ${totalCount === 1 ? 'item' : 'items'} selected`;
+
+      cartItemsContainer.classList.remove('hidden');
+      cartFooter.classList.remove('hidden');
+      cartSuccess.classList.add('hidden');
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16 space-y-3">
+            <div class="w-14 h-14 rounded-full bg-cream flex items-center justify-center text-espresso/30">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            </div>
+            <p class="font-serif text-lg text-espresso/80">Your bag is empty</p>
+            <p class="text-xs text-espresso/55 max-w-[200px]">Explore our espresso bar and add your favorite brew.</p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+      } else {
+        checkoutBtn.disabled = false;
+        cartItemsContainer.innerHTML = cart.map(item => `
+          <div class="flex items-center gap-4 p-3 rounded-2xl bg-cream/60 border border-espresso/8">
+            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-xl object-cover shrink-0" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-serif text-sm font-semibold text-espresso truncate">${item.name}</h4>
+              <p class="text-xs text-caramel font-semibold">$${(item.price * item.qty).toFixed(2)}</p>
+              <div class="flex items-center gap-2.5 mt-2">
+                <button onclick="updateQty('${item.id}', -1)" class="w-6 h-6 rounded-full bg-oat border border-espresso/15 text-xs font-bold flex items-center justify-center hover:bg-espresso hover:text-oat transition-colors">-</button>
+                <span class="text-xs font-semibold w-4 text-center">${item.qty}</span>
+                <button onclick="updateQty('${item.id}', 1)" class="w-6 h-6 rounded-full bg-oat border border-espresso/15 text-xs font-bold flex items-center justify-center hover:bg-espresso hover:text-oat transition-colors">+</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const tax = subtotal * 0.05;
+      const total = subtotal + tax;
+
+      cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+      cartTaxEl.textContent = `$${tax.toFixed(2)}`;
+      cartTotalEl.textContent = `$${total.toFixed(2)}`;
+    }
+
+    document.getElementById('open-cart-btn').addEventListener('click', openCart);
+    document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+
+    checkoutBtn.addEventListener('click', () => {
+      if (cart.length === 0) return;
+      const ref = 'KORA-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('order-ref-number').textContent = `Order Ref: ${ref}`;
+      cart = [];
+      cartBadge.textContent = '0';
+      cartSubtitle.textContent = 'Order placed';
+      cartItemsContainer.classList.add('hidden');
+      cartFooter.classList.add('hidden');
+      cartSuccess.classList.remove('hidden');
+    });
+
+    document.getElementById('continue-shopping-btn').addEventListener('click', () => {
+      updateCartUI();
+      closeCart();
+    });
+
+    /* ==========================================
+       4. MOBILE NAV & FORMS
+    ========================================== */
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Set default reservation date to today
+    const dateInput = document.getElementById('res-date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+
+    // Reservation Form Handling
+    const resForm = document.getElementById('reservation-form');
+    const resSuccess = document.getElementById('reservation-success');
+    const resSummary = document.getElementById('reservation-summary');
+
+    resForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('res-name').value.trim();
+      const date = document.getElementById('res-date').value;
+      const time = document.getElementById('res-time').value;
+      const guests = document.getElementById('res-guests').value;
+
+      resSummary.textContent = `We look forward to welcoming you, ${name}. Table for ${guests} reserved on ${date} at ${time}.`;
+      resForm.classList.add('hidden');
+      resSuccess.classList.remove('hidden');
+    });
+
+    document.getElementById('reset-reservation-btn').addEventListener('click', () => {
+      resForm.reset();
+      dateInput.value = today;
+      resSuccess.classList.add('hidden');
+      resForm.classList.remove('hidden');
+    });
+
+    // Newsletter Form Handling
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('newsletter-email').value = '';
+      document.getElementById('newsletter-msg').classList.remove('hidden');
+    });
+
+    /* ==========================================
+       5. SCROLL REVEAL & STAT COUNTERS
+    ========================================== */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // Animated Stat Counters
+    let statsAnimated = false;
+    const statsObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !statsAnimated) {
+          statsAnimated = true;
+          document.querySelectorAll('.stat-counter').forEach(counter => {
+            const target = parseFloat(counter.dataset.target);
+            const isDecimal = counter.dataset.decimal === 'true';
+            const duration = 1600;
+            const startTime = performance.now();
+
+            function tick(now) {
+              const progress = Math.min((now - startTime) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              const current = target * eased;
+              counter.textContent = isDecimal ? current.toFixed(1) : Math.floor(current);
+              if (progress < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          });
+        }
+      });
+    }, { threshold: 0.4 });
+
+    const storySection = document.getElementById('story');
+    if (storySection) statsObserver.observe(storySection);
+
+    // Initialize Everything on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu('All');
+      updateCartUI();
+    });
+  </script>
+</body>
+</html>
